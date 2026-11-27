@@ -1,0 +1,3109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit-linen" data-pattern="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montalban Pulse — Rodriguez, Rizal Community Directory</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif), Plus Jakarta Sans (Geometric UI Sans), JetBrains Mono (Tabular Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. SEMANTIC THEME TOKENS & GUARANTEED HIGH-CONTRAST PALETTES (6 THEMES)
+       ========================================================================== */
+    :root {
+      --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-theme: background-color 0.32s var(--ease-liquid),
+                          color 0.32s var(--ease-liquid),
+                          border-color 0.32s var(--ease-liquid),
+                          box-shadow 0.32s var(--ease-liquid);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    /* Theme 1: Sunlit Linen (Default — Light) */
+    [data-theme="sunlit-linen"] {
+      --bg: #FBF9F5;
+      --surface: #FFFFFF;
+      --surface-elevated: #F4EFE6;
+      --text: #14231D;
+      --text-muted: #57665F;
+      --text-on-accent: #FFFFFF;
+      --accent: #D95D39;
+      --accent-soft: rgba(217, 93, 57, 0.12);
+      --secondary: #2E6F5E;
+      --secondary-soft: rgba(46, 111, 94, 0.12);
+      --border: rgba(20, 35, 29, 0.11);
+      --badge-bg: #EFE9DE;
+      --badge-text: #14231D;
+      --open-bg: rgba(22, 130, 82, 0.13);
+      --open-text: #0F6A42;
+      --closed-bg: rgba(168, 56, 43, 0.12);
+      --closed-text: #9E3024;
+      --shadow-card: 0 6px 20px -6px rgba(20, 35, 29, 0.07);
+      --shadow-hover: 0 16px 34px -10px rgba(20, 35, 29, 0.14);
+      --pattern-image: radial-gradient(rgba(20, 35, 29, 0.085) 1px, transparent 1px);
+      --pattern-size: 20px 20px;
+    }
+
+    /* Theme 2: Sierra Madre Sage (Light) */
+    [data-theme="sierra-sage"] {
+      --bg: #F2F6F4;
+      --surface: #FFFFFF;
+      --surface-elevated: #E6EFEA;
+      --text: #10241E;
+      --text-muted: #4F635C;
+      --text-on-accent: #FFFFFF;
+      --accent: #1F7A5C;
+      --accent-soft: rgba(31, 122, 92, 0.12);
+      --secondary: #C86D51;
+      --secondary-soft: rgba(200, 109, 81, 0.13);
+      --border: rgba(16, 36, 30, 0.11);
+      --badge-bg: #E1ECE6;
+      --badge-text: #10241E;
+      --open-bg: rgba(24, 128, 86, 0.14);
+      --open-text: #106341;
+      --closed-bg: rgba(176, 58, 46, 0.12);
+      --closed-text: #9C2E23;
+      --shadow-card: 0 6px 20px -6px rgba(16, 36, 30, 0.07);
+      --shadow-hover: 0 16px 34px -10px rgba(16, 36, 30, 0.14);
+      --pattern-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 24 C 35 8, 85 40, 120 24 M0 64 C 40 82, 80 46, 120 64 M0 104 C 30 90, 90 116, 120 104' fill='none' stroke='%2310241E' stroke-opacity='0.065' stroke-width='1'/%3E%3C/svg%3E");
+      --pattern-size: 120px 120px;
+    }
+
+    /* Theme 3: Wawa Dusk (Dark) */
+    [data-theme="wawa-dusk"] {
+      --bg: #121716;
+      --surface: #1B2421;
+      --surface-elevated: #232F2B;
+      --text: #F4F0E8;
+      --text-muted: #A7B3AE;
+      --text-on-accent: #FFFFFF;
+      --accent: #E86A44;
+      --accent-soft: rgba(232, 106, 68, 0.18);
+      --secondary: #4DB696;
+      --secondary-soft: rgba(77, 182, 150, 0.16);
+      --border: rgba(244, 240, 232, 0.11);
+      --badge-bg: #273530;
+      --badge-text: #F4F0E8;
+      --open-bg: rgba(77, 182, 150, 0.18);
+      --open-text: #7BE0C0;
+      --closed-bg: rgba(240, 105, 92, 0.18);
+      --closed-text: #FF9E94;
+      --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.36);
+      --shadow-hover: 0 18px 36px -10px rgba(0, 0, 0, 0.52);
+      --pattern-image: linear-gradient(to right, rgba(244, 240, 232, 0.035) 1px, transparent 1px),
+                       linear-gradient(to bottom, rgba(244, 240, 232, 0.035) 1px, transparent 1px);
+      --pattern-size: 32px 32px;
+    }
+
+    /* Theme 4: Riverstone Minimal (Light) */
+    [data-theme="riverstone-minimal"] {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-elevated: #EBEEF3;
+      --text: #181A1F;
+      --text-muted: #585E6C;
+      --text-on-accent: #FFFFFF;
+      --accent: #2B59C3;
+      --accent-soft: rgba(43, 89, 195, 0.11);
+      --secondary: #D98A2B;
+      --secondary-soft: rgba(217, 138, 43, 0.13);
+      --border: rgba(24, 26, 31, 0.11);
+      --badge-bg: #E7EBF2;
+      --badge-text: #181A1F;
+      --open-bg: rgba(21, 128, 82, 0.13);
+      --open-text: #0F6840;
+      --closed-bg: rgba(180, 56, 48, 0.12);
+      --closed-text: #9E2B24;
+      --shadow-card: 0 6px 20px -6px rgba(24, 26, 31, 0.07);
+      --shadow-hover: 0 16px 34px -10px rgba(24, 26, 31, 0.14);
+      --pattern-image: repeating-linear-gradient(
+        -45deg,
+        rgba(24, 26, 31, 0.04) 0px,
+        rgba(24, 26, 31, 0.04) 1px,
+        transparent 1px,
+        transparent 14px
+      );
+      --pattern-size: 20px 20px;
+    }
+
+    /* Theme 5: Midnight Ridge (Dark) */
+    [data-theme="midnight-ridge"] {
+      --bg: #0F141C;
+      --surface: #171F2B;
+      --surface-elevated: #202B3C;
+      --text: #F5F7FA;
+      --text-muted: #9AA6B8;
+      --text-on-accent: #0F141C;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --secondary: #F59E0B;
+      --secondary-soft: rgba(245, 158, 11, 0.16);
+      --border: rgba(245, 247, 250, 0.11);
+      --badge-bg: #233044;
+      --badge-text: #F5F7FA;
+      --open-bg: rgba(52, 211, 153, 0.18);
+      --open-text: #6EE7B7;
+      --closed-bg: rgba(248, 113, 113, 0.18);
+      --closed-text: #FCA5A5;
+      --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 18px 36px -10px rgba(0, 0, 0, 0.58);
+      --pattern-image: radial-gradient(rgba(245, 247, 250, 0.08) 1px, transparent 1px),
+                       radial-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px);
+      --pattern-size: 28px 28px;
+    }
+
+    /* Theme 6: Caramel Espresso (Warm Editorial — Light/Warm) */
+    [data-theme="caramel-espresso"] {
+      --bg: #F7F2EC;
+      --surface: #FFFDF9;
+      --surface-elevated: #EFE7DC;
+      --text: #231914;
+      --text-muted: #66544A;
+      --text-on-accent: #FFFFFF;
+      --accent: #B45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --secondary: #4D6A53;
+      --secondary-soft: rgba(77, 106, 83, 0.13);
+      --border: rgba(35, 25, 20, 0.11);
+      --badge-bg: #EDE4D8;
+      --badge-text: #231914;
+      --open-bg: rgba(46, 118, 76, 0.14);
+      --open-text: #1F5C38;
+      --closed-bg: rgba(173, 56, 44, 0.12);
+      --closed-text: #94291E;
+      --shadow-card: 0 6px 20px -6px rgba(35, 25, 20, 0.07);
+      --shadow-hover: 0 16px 34px -10px rgba(35, 25, 20, 0.14);
+      --pattern-image: linear-gradient(to right, rgba(35, 25, 20, 0.032) 1px, transparent 1px),
+                       linear-gradient(to bottom, rgba(35, 25, 20, 0.032) 1px, transparent 1px);
+      --pattern-size: 10px 10px;
+    }
+
+    /* Toggle pattern off cleanly */
+    [data-pattern="off"] {
+      --pattern-image: none;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--pattern-image);
+      background-size: var(--pattern-size);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: var(--transition-theme);
+    }
+
+    /* Smooth theme & interaction transitions on core elements */
+    .surface-transition,
+    aside, header, section, article, button, input, select, textarea,
+    .card, .spotlight-card, .modal-box, .pill, .cat-btn, .badge, .toast {
+      transition: background-color 0.32s var(--ease-liquid),
+                  color 0.32s var(--ease-liquid),
+                  border-color 0.32s var(--ease-liquid),
+                  box-shadow 0.32s var(--ease-liquid),
+                  transform 0.28s var(--ease-liquid);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       3. KEYFRAME ANIMATIONS & MICRO-INTERACTIONS
+       ========================================================================== */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bookmarkSpring {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(0.82) rotate(0deg); }
+      60% { transform: scale(1.32) rotate(-8deg); }
+      82% { transform: scale(0.95) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes sparklePop {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4);
+      }
+      60% {
+        opacity: 1;
+        transform: translate(var(--tx), var(--ty)) scale(1.1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--tx) * 1.35), calc(var(--ty) * 1.35)) scale(0.2);
+      }
+    }
+
+    @keyframes toastSlideIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       4. LAYOUT SHELL: STICKY DISCOVERY RAIL + MAIN CONTENT CANVAS
+       ========================================================================== */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Left Sticky Discovery Rail */
+    .discovery-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 45;
+    }
+
+    .discovery-rail::-webkit-scrollbar {
+      width: 5px;
+    }
+    .discovery-rail::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 99px;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .live-beacon {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #16A34A;
+      flex-shrink: 0;
+    }
+
+    .live-beacon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: #16A34A;
+      animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .drawer-close-btn {
+      display: none;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Search Input Box */
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 32px 9px 34px;
+      font-size: 0.85rem;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background-color: var(--surface);
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+    }
+
+    /* Category Vertical List */
+    .rail-section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: left;
+      border: 1px solid transparent;
+    }
+
+    .cat-btn:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .cat-btn.active {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      font-weight: 600;
+      box-shadow: 0 4px 12px -2px var(--accent-soft);
+    }
+
+    .cat-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .cat-btn-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 600;
+    }
+
+    .cat-btn.active .cat-count {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: var(--text-on-accent);
+    }
+
+    /* Toggles & Saved Filter */
+    .quick-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border);
+      transition: background-color 0.32s var(--ease-liquid);
+      flex-shrink: 0;
+    }
+
+    .switch-track.on {
+      background-color: var(--secondary);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.32s var(--ease-liquid);
+    }
+
+    .switch-track.on .switch-thumb {
+      transform: translateX(18px);
+    }
+
+    .saved-filter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .saved-filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .saved-filter-btn.active {
+      background-color: var(--secondary);
+      color: var(--text-on-accent);
+      border-color: var(--secondary);
+    }
+
+    .saved-filter-btn.active .cat-count {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: var(--text-on-accent);
+    }
+
+    /* Compact 2x2 Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Rail Footer CTAs */
+    .rail-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px -3px var(--accent-soft);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       5. MAIN CONTENT CANVAS (RIGHT SIDE)
+       ========================================================================== */
+    .main-canvas {
+      padding: 28px 32px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    /* Top Greeting & Barangay Bar */
+    .top-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .greeting-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .greeting-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .greeting-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sort-select {
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      cursor: pointer;
+    }
+
+    /* Barangay Pills Horizontal Scroller */
+    .barangay-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .barangay-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brgy-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brgy-pill:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-elevated);
+    }
+
+    .brgy-pill.active {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      border-color: var(--accent);
+    }
+
+    /* Barangay Spotlight Bento Row */
+    .spotlight-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .spotlight-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: var(--accent);
+    }
+
+    .spotlight-card:nth-child(2)::before {
+      background-color: var(--secondary);
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spotlight-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .spotlight-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .spotlight-landmark {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .spotlight-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Directory Cards Grid */
+    .directory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .results-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 18px;
+    }
+
+    .spot-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      animation: fadeSlideUp 0.42s var(--ease-liquid) backwards;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .spot-card:hover .card-art-svg {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    /* Category-tinted Minimal Header Strip */
+    .card-strip {
+      padding: 13px 16px;
+      background-color: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-art-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-art-svg {
+      transition: transform 0.35s var(--ease-liquid);
+    }
+
+    .card-cat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-brgy-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Dynamic Status Pill */
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill.open {
+      background-color: var(--open-bg);
+      color: var(--open-text);
+    }
+
+    .status-pill.closed {
+      background-color: var(--closed-bg);
+      color: var(--closed-text);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .unverified-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-landmark {
+      font-size: 0.78rem;
+      color: var(--text);
+      background-color: var(--surface-elevated);
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .card-landmark svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    /* Card Footer */
+    .card-footer {
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-hours {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .price-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. CUTE BOOKMARK BUTTON & SPARKLE PARTICLE BURST
+       ========================================================================== */
+    .bookmark-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: background-color 0.35s var(--ease-liquid),
+                  color 0.35s var(--ease-liquid),
+                  border-color 0.35s var(--ease-liquid),
+                  transform 0.28s var(--ease-liquid);
+    }
+
+    .bookmark-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .bookmark-btn.saved {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      border-color: var(--accent);
+    }
+
+    .bookmark-icon {
+      transition: transform 0.35s var(--ease-liquid), fill 0.35s var(--ease-liquid);
+    }
+
+    .bookmark-btn.saved .bookmark-icon {
+      fill: currentColor;
+    }
+
+    .bookmark-btn.animate-pop .bookmark-icon {
+      animation: bookmarkSpring 0.52s var(--ease-liquid);
+    }
+
+    .sparkle-particle {
+      position: absolute;
+      top: 50%;
+      left: 18px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparklePop 0.62s var(--ease-liquid) forwards;
+    }
+
+    /* ==========================================================================
+       7. EMPTY STATE CARD
+       ========================================================================== */
+    .empty-state {
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeSlideUp 0.35s var(--ease-liquid);
+    }
+
+    .empty-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .empty-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 440px;
+    }
+
+    /* ==========================================================================
+       8. MODALS (SPOT DETAIL, SUBMIT SPOT, SETTINGS & 6 THEMES)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: rgba(10, 14, 13, 0.58);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-liquid);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.45);
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.34s var(--ease-liquid),
+                  background-color 0.32s var(--ease-liquid),
+                  color 0.32s var(--ease-liquid),
+                  border-color 0.32s var(--ease-liquid);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    .modal-body {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Spot Detail Specifics */
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .detail-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .detail-cell {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .detail-cell-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-cell-val {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .payment-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pay-pill {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .modal-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Form Controls in Submit Modal */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-control {
+      padding: 9px 11px;
+      font-size: 0.85rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guardrail-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .dup-warning {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--closed-text);
+      background-color: var(--closed-bg);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .dup-warning.visible {
+      display: block;
+    }
+
+    /* Settings Modal: 6 Themes Grid & JSON Tools */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .theme-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-elevated);
+      border: 2px solid var(--border);
+      text-align: left;
+    }
+
+    .theme-card:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-card.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .theme-card-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .theme-card-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .theme-card-mode {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-cluster {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
+    .backup-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .danger-btn {
+      color: var(--closed-text);
+      background-color: var(--closed-bg);
+      border: 1px solid transparent;
+    }
+
+    /* ==========================================================================
+       9. TOAST NOTIFICATION & MOBILE DRAWER OVERLAY
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--text);
+      color: var(--bg);
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastSlideIn 0.32s var(--ease-liquid) forwards;
+    }
+
+    .drawer-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      background-color: rgba(10, 14, 13, 0.48);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-liquid);
+    }
+
+    .drawer-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 1040px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .discovery-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 295px;
+        max-width: 86vw;
+        transform: translateX(-104%);
+        transition: transform 0.34s var(--ease-liquid), var(--transition-theme);
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .discovery-rail.open {
+        transform: translateX(0);
+      }
+
+      .drawer-close-btn {
+        display: inline-flex;
+      }
+
+      .drawer-scrim {
+        display: block;
+      }
+
+      .main-canvas {
+        padding: 20px 16px 56px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid, .detail-info-grid, .themes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .sparkle-particle {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header Bar -->
+  <div class="mobile-topbar">
+    <div class="brand-title-row">
+      <span class="live-beacon" aria-hidden="true"></span>
+      <span class="brand-name">Montalban Pulse</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn-secondary" id="mobileSettingsBtn" aria-label="Open Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button type="button" class="btn-primary" id="mobileMenuBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        Explore
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Slide-Over Backdrop -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+
+    <!-- LEFT STICKY DISCOVERY RAIL -->
+    <aside class="discovery-rail" id="discoveryRail" aria-label="Directory Filters and Navigation">
+      <div class="brand-header">
+        <div>
+          <div class="brand-title-row">
+            <span class="live-beacon" aria-hidden="true"></span>
+            <h1 class="brand-name">Montalban Pulse</h1>
+          </div>
+          <p class="brand-sub">Rodriguez, Rizal Community Guide</p>
+        </div>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Menu">✕</button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search spots, landmarks, tags..." aria-label="Search spots" />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">×</button>
+      </div>
+
+      <!-- Vertical Category List -->
+      <div>
+        <div class="rail-section-label">Categories</div>
+        <div class="category-list" id="categoryList"></div>
+      </div>
+
+      <!-- Quick Toggles: Open Now Only & Saved Bookmarks Only -->
+      <div class="quick-filters">
+        <button type="button" class="toggle-row" id="openNowToggle" role="switch" aria-checked="false">
+          <span>Open Now Only</span>
+          <span class="switch-track" id="openNowTrack"><span class="switch-thumb"></span></span>
+        </button>
+
+        <button type="button" class="saved-filter-btn" id="savedOnlyBtn">
+          <span style="display:flex; align-items:center; gap:7px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Saved Bookmarks
+          </span>
+          <span class="cat-count" id="savedBadgeCount">0</span>
+        </button>
+      </div>
+
+      <!-- Compact 2x2 Live Stats -->
+      <div>
+        <div class="rail-section-label">Pulse Snapshot</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotal">14</div>
+            <div class="stat-label">Total Spots</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statBrgys">6</div>
+            <div class="stat-label">Barangays</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statOpen">0</div>
+            <div class="stat-label">Open Now</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statSaved">0</div>
+            <div class="stat-label">Saved Spots</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="rail-footer">
+        <button type="button" class="btn-primary" id="openSubmitModalBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Submit a Spot
+        </button>
+        <button type="button" class="btn-secondary" id="openSettingsModalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings &amp; Theme
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT CANVAS -->
+    <main class="main-canvas">
+      <!-- Top Greeting & Barangay Filter Bar -->
+      <header class="top-header">
+        <div class="greeting-row">
+          <div>
+            <div class="greeting-eyebrow" id="liveClockLabel">14.7450° N, 121.1583° E • Rodriguez, Rizal</div>
+            <h2 class="greeting-title">Discover what’s thriving around Rodriguez.</h2>
+          </div>
+
+          <div class="sort-control">
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="name">Name A–Z</option>
+              <option value="barangay">Barangay</option>
+              <option value="saved">Saved First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Horizontal Barangay Pills -->
+        <nav class="barangay-bar" id="barangayBar" aria-label="Filter by Barangay"></nav>
+      </header>
+
+      <!-- Barangay Spotlight Bento Row -->
+      <section class="spotlight-section" id="spotlightSection" aria-label="Barangay Spotlight">
+        <div class="section-heading-row">
+          <h3 class="section-title">Barangay Spotlight</h3>
+          <span class="section-sub">Curated neighborhood staples across Montalban</span>
+        </div>
+        <div class="bento-grid" id="spotlightGrid"></div>
+      </section>
+
+      <!-- Directory Cards Section -->
+      <section aria-label="Local Directory Results">
+        <div class="directory-header" style="margin-bottom: 14px;">
+          <h3 class="section-title" id="directoryHeading">All Local Spots</h3>
+          <span class="results-count" id="resultsCountLabel">Showing 14 spots</span>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       SPOT DETAIL MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="detail-badges" id="detailBadges" style="margin-bottom:8px;"></div>
+          <h3 class="modal-title" id="detailModalTitle">Spot Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SUBMIT A SPOT MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="submitModalTitle">Submit a Local Spot</h3>
+          <p class="brand-sub">Add a micro-business, eatery, or trail stop to your local directory.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="submitModal" aria-label="Close modal">✕</button>
+      </div>
+      <form class="modal-body" id="submitSpotForm" novalidate>
+        <div class="guardrail-note">
+          <strong>Community Privacy Guardrail:</strong> Please share public landmarks and cross-streets (e.g., <em>"Near Eastwind main gate"</em>) rather than private home addresses or personal phone numbers.
+        </div>
+
+        <div class="dup-warning" id="dupWarningBox"></div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="spotNameInput">Spot Name *</label>
+            <input type="text" id="spotNameInput" class="form-control" placeholder="e.g., Kape sa Kanto" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="spotCategoryInput">Category *</label>
+            <select id="spotCategoryInput" class="form-control" required>
+              <option value="Cafés & Eats">Cafés &amp; Eats</option>
+              <option value="Student & Study Spots">Student &amp; Study Spots</option>
+              <option value="Outdoors & Trails">Outdoors &amp; Trails</option>
+              <option value="Everyday Services">Everyday Services</option>
+              <option value="Local Shops & Markets">Local Shops &amp; Markets</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="spotBarangayInput">Barangay *</label>
+            <select id="spotBarangayInput" class="form-control" required>
+              <option value="San Isidro">Brgy. San Isidro</option>
+              <option value="Burgos">Brgy. Burgos</option>
+              <option value="San Jose">Brgy. San Jose</option>
+              <option value="Manggahan">Brgy. Manggahan</option>
+              <option value="Wawa">Brgy. Wawa</option>
+              <option value="Rosario">Brgy. Rosario</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="spotPriceInput">Price Tier *</label>
+            <select id="spotPriceInput" class="form-control">
+              <option value="₱">₱ (Budget / Under ₱100)</option>
+              <option value="₱₱">₱₱ (Moderate / ₱100–₱300)</option>
+              <option value="₱₱₱">₱₱₱ (Specialty / ₱300+)</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="spotLandmarkInput">Public Landmark / Directions *</label>
+            <input type="text" id="spotLandmarkInput" class="form-control" placeholder="e.g., Beside San Isidro Elementary School waiting shed" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="spotSchedulePreset">Schedule Preset</label>
+            <select id="spotSchedulePreset" class="form-control">
+              <option value="daily">Daily (Mon–Sun)</option>
+              <option value="weekdays">Weekdays (Mon–Fri)</option>
+              <option value="weekends">Weekends Only (Sat–Sun)</option>
+              <option value="247">Open 24 Hours</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="timeRangeGroup">
+            <label class="form-label">Open – Close Hours</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="time" id="spotOpenTime" class="form-control" value="08:00" style="flex:1;" />
+              <span>to</span>
+              <input type="time" id="spotCloseTime" class="form-control" value="20:00" style="flex:1;" />
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label">Accepted Payments</label>
+            <div class="checkbox-group">
+              <label class="checkbox-pill"><input type="checkbox" name="payment" value="Cash" checked /> Cash</label>
+              <label class="checkbox-pill"><input type="checkbox" name="payment" value="GCash" checked /> GCash</label>
+              <label class="checkbox-pill"><input type="checkbox" name="payment" value="Maya" /> Maya</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="spotDescInput">Short Description *</label>
+            <textarea id="spotDescInput" class="form-control" rows="2" placeholder="What makes this place worth visiting?" required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-secondary" data-close-modal="submitModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Local Spot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SETTINGS, 6 THEMES & JSON BACKUP MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="settingsModalTitle">Settings &amp; Appearance</h3>
+          <p class="brand-sub">Customize your color palette, surface texture, and local backups.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="settingsModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="rail-section-label" style="margin-bottom:8px;">Color Theme (6 High-Contrast Palettes)</div>
+          <div class="themes-grid" id="themesGrid"></div>
+        </div>
+
+        <div>
+          <div class="rail-section-label" style="margin-bottom:8px;">Surface Texture</div>
+          <button type="button" class="toggle-row" id="patternToggleBtn" style="width:100%;" role="switch" aria-checked="true">
+            <span>Subtle Background Pattern</span>
+            <span class="switch-track on" id="patternTrack"><span class="switch-thumb"></span></span>
+          </button>
+        </div>
+
+        <div>
+          <div class="rail-section-label" style="margin-bottom:8px;">Local Data &amp; JSON Backup</div>
+          <div class="backup-tools">
+            <button type="button" class="btn-secondary" id="exportJsonBtn">Export JSON Backup</button>
+            <button type="button" class="btn-secondary" id="importJsonBtn">Import JSON</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+            <button type="button" class="btn-secondary danger-btn" id="resetDataBtn">Reset Local Data</button>
+          </div>
+          <div id="resetConfirmBar" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--closed-bg); color:var(--closed-text); font-size:0.82rem; align-items:center; justify-content:space-between; gap:10px;">
+            <span>Clear all saved bookmarks &amp; custom entries?</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-secondary" id="cancelResetBtn" style="padding:5px 10px;">Cancel</button>
+              <button type="button" class="btn-primary" id="confirmResetBtn" style="padding:5px 10px;">Confirm Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CONFIGURATION, 6 THEMES METADATA & SVG ARTWORK
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      THEME: 'mp_theme_v1',
+      PATTERN: 'mp_pattern_v1',
+      BOOKMARKS: 'mp_bookmarks_v1',
+      CUSTOM_SPOTS: 'mp_custom_spots_v1'
+    };
+
+    const THEMES = [
+      { id: 'sunlit-linen', name: 'Sunlit Linen', mode: 'Light • Dot Grid', swatches: ['#FBF9F5', '#D95D39', '#2E6F5E'] },
+      { id: 'sierra-sage', name: 'Sierra Madre Sage', mode: 'Light • Topographic', swatches: ['#F2F6F4', '#1F7A5C', '#C86D51'] },
+      { id: 'wawa-dusk', name: 'Wawa Dusk', mode: 'Dark • Architectural', swatches: ['#121716', '#E86A44', '#4DB696'] },
+      { id: 'riverstone-minimal', name: 'Riverstone Minimal', mode: 'Light • Diagonal', swatches: ['#F5F6F8', '#2B59C3', '#D98A2B'] },
+      { id: 'midnight-ridge', name: 'Midnight Ridge', mode: 'Dark • Star Contour', swatches: ['#0F141C', '#38BDF8', '#F59E0B'] },
+      { id: 'caramel-espresso', name: 'Caramel Espresso', mode: 'Warm • Woven Paper', swatches: ['#F7F2EC', '#B45309', '#4D6A53'] }
+    ];
+
+    const CATEGORIES = [
+      'All Spots',
+      'Cafés & Eats',
+      'Student & Study Spots',
+      'Outdoors & Trails',
+      'Everyday Services',
+      'Local Shops & Markets'
+    ];
+
+    const BARANGAYS = [
+      'All Barangays',
+      'San Isidro',
+      'Burgos',
+      'San Jose',
+      'Manggahan',
+      'Wawa',
+      'Rosario'
+    ];
+
+    // Custom clean inline SVG icons per category
+    function getCategorySVG(category, size = 18) {
+      const attrs = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-art-svg"`;
+      switch (category) {
+        case 'Cafés & Eats':
+          return `<svg ${attrs}><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`;
+        case 'Student & Study Spots':
+          return `<svg ${attrs}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+        case 'Outdoors & Trails':
+          return `<svg ${attrs}><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>`;
+        case 'Everyday Services':
+          return `<svg ${attrs}><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`;
+        case 'Local Shops & Markets':
+          return `<svg ${attrs}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
+        default:
+          return `<svg ${attrs}><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`;
+      }
+    }
+
+    /* ==========================================================================
+       2. PRE-LOADED PLACEHOLDER DATASET (14 REALISTIC SPOTS IN RODRIGUEZ, RIZAL)
+       ========================================================================== */
+    const SEED_SPOTS = [
+      {
+        id: 'spot-1',
+        name: 'Kape San Isidro',
+        category: 'Cafés & Eats',
+        barangay: 'San Isidro',
+        landmark: 'Near Eastwind Homes main gate & tricycle terminal',
+        hoursText: 'Daily • 6:30 AM – 9:30 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 6.5, close: 21.5 },
+        price: '₱₱',
+        payments: ['Cash', 'GCash', 'Maya'],
+        description: 'Neighborhood specialty coffee bar serving Barako pour-overs, iced Spanish lattes, and warm pandesal toasties for early commuters.',
+        tags: ['coffee', 'barako', 'breakfast', 'eastwind', 'pandesal'],
+        featured: true
+      },
+      {
+        id: 'spot-2',
+        name: 'Eastwind Study Corner',
+        category: 'Student & Study Spots',
+        barangay: 'San Isidro',
+        landmark: 'Along San Isidro Main Rd., beside the bakery',
+        hoursText: 'Mon–Sat • 8:00 AM – 10:00 PM',
+        schedule: { days: [1,2,3,4,5,6], open: 8, close: 22 },
+        price: '₱',
+        payments: ['Cash', 'GCash'],
+        description: 'Quiet, air-conditioned study lounge with individual desk lamps, reliable fiber Wi-Fi, and affordable brewed coffee refills for students.',
+        tags: ['wifi', 'study', 'outlets', 'students', 'review'],
+        featured: false
+      },
+      {
+        id: 'spot-3',
+        name: 'Pamitinan Trailhead Hub',
+        category: 'Outdoors & Trails',
+        barangay: 'Wawa',
+        landmark: 'Wawa Dam jump-off registration area',
+        hoursText: 'Daily • 4:30 AM – 5:00 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 4.5, close: 17 },
+        price: '₱',
+        payments: ['Cash'],
+        description: 'Accredited local guide outpost, bamboo trekking pole rental, and pre-hike lugaw & electrolyte stand for Mt. Pamitinan and Binacayan hikers.',
+        tags: ['hiking', 'mountains', 'guides', 'wawa dam', 'pamitinan'],
+        featured: true
+      },
+      {
+        id: 'spot-4',
+        name: 'Manggahan Print & Digital',
+        category: 'Everyday Services',
+        barangay: 'Manggahan',
+        landmark: 'Near Manggahan Elementary School crossing',
+        hoursText: 'Mon–Sat • 7:30 AM – 7:30 PM',
+        schedule: { days: [1,2,3,4,5,6], open: 7.5, close: 19.5 },
+        price: '₱',
+        payments: ['Cash', 'GCash'],
+        description: 'Fast document printing, ID rush photos, lamination, and school project binding run by friendly local operators.',
+        tags: ['printing', 'id photo', 'lamination', 'school'],
+        featured: false
+      },
+      {
+        id: 'spot-5',
+        name: 'Burgos Night Lugawan & Tapsi',
+        category: 'Cafés & Eats',
+        barangay: 'Burgos',
+        landmark: 'Along Rodriguez Highway, near Burgos Brgy. Hall',
+        hoursText: 'Daily • 4:00 PM – 2:00 AM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 16, close: 26 },
+        price: '₱',
+        payments: ['Cash', 'GCash'],
+        description: 'Hearty late-night arroz caldo with crispy tokwa’t baboy and garlic tapsilog loved by night-shift workers and jeepney drivers.',
+        tags: ['lugaw', 'tapsilog', 'late night', 'dinner', 'budget'],
+        featured: false
+      },
+      {
+        id: 'spot-6',
+        name: 'Avilon Trail Refreshments',
+        category: 'Cafés & Eats',
+        barangay: 'San Isidro',
+        landmark: '5 mins before Avilon Zoo entrance gate',
+        hoursText: 'Daily • 8:00 AM – 6:00 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 8, close: 18 },
+        price: '₱₱',
+        payments: ['Cash', 'GCash', 'Maya'],
+        description: 'Shaded garden refreshment stop serving fresh buko shakes, halo-halo, and grilled panini sandwiches for families and cyclists.',
+        tags: ['buko shake', 'halo-halo', 'cyclists', 'family', 'avilon'],
+        featured: false
+      },
+      {
+        id: 'spot-7',
+        name: 'San Jose Co-Work & Brew',
+        category: 'Student & Study Spots',
+        barangay: 'San Jose',
+        landmark: '2nd Floor, near Montalban Town Center',
+        hoursText: 'Daily • 9:00 AM – 11:00 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 9, close: 23 },
+        price: '₱₱',
+        payments: ['Cash', 'GCash', 'Maya'],
+        description: 'Bright minimalist workspace with dual-ISP backup internet, ergonomic chairs, and house-made matcha & cold brew.',
+        tags: ['coworking', 'remote work', 'matcha', 'wifi', 'town center'],
+        featured: true
+      },
+      {
+        id: 'spot-8',
+        name: 'Wawa Bamboo Raft & Picnic Cove',
+        category: 'Outdoors & Trails',
+        barangay: 'Wawa',
+        landmark: 'Lower Wawa Riverbank, past the hanging bridge',
+        hoursText: 'Daily • 7:00 AM – 5:30 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 7, close: 17.5 },
+        price: '₱₱',
+        payments: ['Cash'],
+        description: 'Riverside bamboo cottages and flat-water balsa raft rides framed by Wawa Gorge’s dramatic limestone boulders.',
+        tags: ['river', 'picnic', 'cottages', 'balsa', 'gorge'],
+        featured: false
+      },
+      {
+        id: 'spot-9',
+        name: 'Rosario Weekend Farmers’ Tiangge',
+        category: 'Local Shops & Markets',
+        barangay: 'Rosario',
+        landmark: 'Rosario covered court plaza',
+        hoursText: 'Sat–Sun • 5:30 AM – 12:00 PM',
+        schedule: { days: [0,6], open: 5.5, close: 12 },
+        price: '₱',
+        payments: ['Cash', 'GCash'],
+        description: 'Weekly community harvest market featuring upland Rizal vegetables, wild honey, native kakanin, and potted ornamentals.',
+        tags: ['market', 'produce', 'kakanin', 'weekend', 'honey'],
+        featured: false
+      },
+      {
+        id: 'spot-10',
+        name: 'Montalban Bike & Trail Repair',
+        category: 'Everyday Services',
+        barangay: 'Burgos',
+        landmark: 'Near Litex–Montalban jeepney stop',
+        hoursText: 'Tue–Sun • 7:00 AM – 6:30 PM',
+        schedule: { days: [0,2,3,4,5,6], open: 7, close: 18.5 },
+        price: '₱₱',
+        payments: ['Cash', 'GCash'],
+        description: 'Trusted neighborhood bike shop offering drivetrain tune-ups, tubeless sealant refills, brake bleeding, and trail spares.',
+        tags: ['cycling', 'mtb', 'bike repair', 'tune-up'],
+        featured: false
+      },
+      {
+        id: 'spot-11',
+        name: 'Kasiglahan Craft & Pasalubong Nook',
+        category: 'Local Shops & Markets',
+        barangay: 'San Jose',
+        landmark: 'Kasiglahan Village Phase 1 commercial strip',
+        hoursText: 'Daily • 8:30 AM – 8:00 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 8.5, close: 20 },
+        price: '₱₱',
+        payments: ['Cash', 'GCash', 'Maya'],
+        description: 'Curated local artisan shop stocking woven abaca bags, Rizal cacao tablea, bamboo tumblers, and handmade soy candles.',
+        tags: ['pasalubong', 'crafts', 'tablea', 'gifts', 'local'],
+        featured: false
+      },
+      {
+        id: 'spot-12',
+        name: 'San Isidro Community Laundry & Press',
+        category: 'Everyday Services',
+        barangay: 'San Isidro',
+        landmark: 'Eastwind Phase 2 commercial row',
+        hoursText: 'Daily • 7:00 AM – 8:00 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 7, close: 20 },
+        price: '₱',
+        payments: ['Cash', 'GCash'],
+        description: 'Self-service and full-service wash-dry-fold laundry shop with same-day express turnaround and hypoallergenic detergent options.',
+        tags: ['laundry', 'wash and fold', 'services'],
+        featured: false
+      },
+      {
+        id: 'spot-13',
+        name: 'Hapunang Banoi Viewdeck Kiosk',
+        category: 'Outdoors & Trails',
+        barangay: 'Wawa',
+        landmark: 'Upper trail saddle overlooking Sierra Madre',
+        hoursText: 'Sat–Sun • 5:00 AM – 3:00 PM',
+        schedule: { days: [0,6], open: 5, close: 15 },
+        price: '₱',
+        payments: ['Cash'],
+        description: 'Trailside rest kiosk serving hot ginger salabat, boiled saba bananas, and panoramic views across the Sierra Madre ridge.',
+        tags: ['viewdeck', 'salabat', 'trail', 'sierra madre'],
+        featured: false
+      },
+      {
+        id: 'spot-14',
+        name: 'Town Center Tech & Gadget Clinic',
+        category: 'Everyday Services',
+        barangay: 'San Jose',
+        landmark: 'Across Montalban Town Center west exit',
+        hoursText: 'Daily • 9:30 AM – 8:30 PM',
+        schedule: { days: [0,1,2,3,4,5,6], open: 9.5, close: 20.5 },
+        price: '₱₱',
+        payments: ['Cash', 'GCash', 'Maya'],
+        description: 'Transparent phone screen replacements, laptop thermal repasting, battery swaps, and charging accessories with 30-day warranty.',
+        tags: ['tech repair', 'phone', 'laptop', 'accessories'],
+        featured: false
+      }
+    ];
+
+    /* ==========================================================================
+       3. APPLICATION STATE & LOCALSTORAGE HELPERS
+       ========================================================================== */
+    const state = {
+      theme: 'sunlit-linen',
+      pattern: true,
+      bookmarks: [],
+      customSpots: [],
+      selectedCategory: 'All Spots',
+      selectedBarangay: 'All Barangays',
+      searchQuery: '',
+      openNowOnly: false,
+      savedOnly: false,
+      sortBy: 'featured'
+    };
+
+    function loadState() {
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (savedTheme && THEMES.some(t => t.id === savedTheme)) {
+          state.theme = savedTheme;
+        }
+        const savedPattern = localStorage.getItem(STORAGE_KEYS.PATTERN);
+        if (savedPattern !== null) {
+          state.pattern = savedPattern === 'true';
+        }
+        const savedBookmarks = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]');
+        if (Array.isArray(savedBookmarks)) {
+          state.bookmarks = savedBookmarks;
+        }
+        const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_SPOTS) || '[]');
+        if (Array.isArray(savedCustom)) {
+          state.customSpots = savedCustom.map(({ tip, ...rest }) => rest);
+        }
+      } catch (err) {
+        console.warn('Could not read localStorage state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+        localStorage.setItem(STORAGE_KEYS.PATTERN, String(state.pattern));
+        localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_SPOTS, JSON.stringify(state.customSpots));
+      } catch (err) {
+        console.warn('Could not persist localStorage state:', err);
+      }
+    }
+
+    function getAllSpots() {
+      return [...state.customSpots, ...SEED_SPOTS];
+    }
+
+    /* ==========================================================================
+       4. DYNAMIC SCHEDULE & OPEN/CLOSED COMPUTATION
+       ========================================================================== */
+    function isSpotOpenNow(spot, now = new Date()) {
+      const sched = spot.schedule;
+      if (!sched) return true;
+      if (sched.always247) return true;
+
+      const day = now.getDay(); // 0 = Sun, 6 = Sat
+      const currentHour = now.getHours() + now.getMinutes() / 60;
+
+      // Handle overnight schedules (e.g., 16:00 to 26:00 -> 2:00 AM next day)
+      if (sched.close > 24) {
+        const prevDay = (day + 6) % 7;
+        if (sched.days.includes(day) && currentHour >= sched.open) return true;
+        if (sched.days.includes(prevDay) && currentHour < (sched.close - 24)) return true;
+        return false;
+      }
+
+      return sched.days.includes(day) && currentHour >= sched.open && currentHour < sched.close;
+    }
+
+    /* ==========================================================================
+       5. THEME, PATTERN, TOAST & COUNT-UP UTILITIES
+       ========================================================================== */
+    function applyThemeAndPattern() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-pattern', state.pattern ? 'on' : 'off');
+      const patternTrack = document.getElementById('patternTrack');
+      const patternToggleBtn = document.getElementById('patternToggleBtn');
+      if (patternTrack && patternToggleBtn) {
+        patternTrack.classList.toggle('on', state.pattern);
+        patternToggleBtn.setAttribute('aria-checked', String(state.pattern));
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span>✦</span><span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px) scale(0.95)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    function animateNumber(el, targetValue) {
+      if (!el) return;
+      const startValue = parseInt(el.textContent, 10) || 0;
+      if (startValue === targetValue) {
+        el.textContent = targetValue;
+        return;
+      }
+      const duration = 340;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(startValue + (targetValue - startValue) * eased);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ==========================================================================
+       6. BOOKMARK TOGGLE WITH CUTE SPRING + SPARKLE PARTICLE BURST
+       ========================================================================== */
+    function triggerSparkles(buttonEl) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['var(--accent)', 'var(--secondary)', '#F59E0B', '#EC4899', '#38BDF8'];
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'sparkle-particle';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+        const dist = 18 + Math.random() * 14;
+        particle.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        particle.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        particle.style.backgroundColor = colors[i % colors.length];
+        buttonEl.appendChild(particle);
+        setTimeout(() => particle.remove(), 650);
+      }
+    }
+
+    function toggleBookmark(spotId, buttonEl = null) {
+      const idx = state.bookmarks.indexOf(spotId);
+      const isAdding = idx === -1;
+
+      if (isAdding) {
+        state.bookmarks.push(spotId);
+        showToast('Saved to your local spots!');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed from saved spots');
+      }
+
+      saveState();
+
+      if (buttonEl) {
+        buttonEl.classList.toggle('saved', isAdding);
+        const labelSpan = buttonEl.querySelector('.bm-label');
+        if (labelSpan) labelSpan.textContent = isAdding ? 'Saved' : 'Save';
+        buttonEl.classList.remove('animate-pop');
+        void buttonEl.offsetWidth; // trigger reflow
+        buttonEl.classList.add('animate-pop');
+        if (isAdding) triggerSparkles(buttonEl);
+      }
+
+      updateStatsAndCounts();
+      if (state.savedOnly || state.sortBy === 'saved') {
+        renderDirectory();
+      }
+    }
+
+    /* ==========================================================================
+       7. FILTERING & SORTING LOGIC
+       ========================================================================== */
+    function getFilteredSpots() {
+      const all = getAllSpots();
+      const q = state.searchQuery.trim().toLowerCase();
+      const now = new Date();
+
+      let filtered = all.filter(spot => {
+        if (state.selectedCategory !== 'All Spots' && spot.category !== state.selectedCategory) {
+          return false;
+        }
+        if (state.selectedBarangay !== 'All Barangays' && spot.barangay !== state.selectedBarangay) {
+          return false;
+        }
+        if (state.openNowOnly && !isSpotOpenNow(spot, now)) {
+          return false;
+        }
+        if (state.savedOnly && !state.bookmarks.includes(spot.id)) {
+          return false;
+        }
+        if (q) {
+          const haystack = [
+            spot.name,
+            spot.category,
+            spot.barangay,
+            spot.landmark,
+            spot.description,
+            ...(spot.tags || [])
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'name') {
+          return a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === 'barangay') {
+          return a.barangay.localeCompare(b.barangay) || a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === 'saved') {
+          const aSaved = state.bookmarks.includes(a.id) ? 0 : 1;
+          const bSaved = state.bookmarks.includes(b.id) ? 0 : 1;
+          return aSaved - bSaved || a.name.localeCompare(b.name);
+        }
+        // Default: Featured & User Submitted first
+        const aScore = (a.unverified ? 2 : 0) + (a.featured ? 1 : 0);
+        const bScore = (b.unverified ? 2 : 0) + (b.featured ? 1 : 0);
+        return bScore - aScore;
+      });
+
+      return filtered;
+    }
+
+    /* ==========================================================================
+       8. UI RENDERERS (CATEGORIES, BARANGAYS, SPOTLIGHT, CARDS, STATS, THEMES)
+       ========================================================================== */
+    function renderCategories() {
+      const container = document.getElementById('categoryList');
+      const all = getAllSpots();
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All Spots'
+          ? all.length
+          : all.filter(s => s.category === cat).length;
+        const isActive = state.selectedCategory === cat;
+        return `
+          <button type="button" class="cat-btn ${isActive ? 'active' : ''}" data-category="${escapeHTML(cat)}">
+            <span class="cat-btn-left">
+              ${getCategorySVG(cat, 16)}
+              <span>${escapeHTML(cat)}</span>
+            </span>
+            <span class="cat-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBarangayPills() {
+      const bar = document.getElementById('barangayBar');
+      bar.innerHTML = BARANGAYS.map(brgy => {
+        const isActive = state.selectedBarangay === brgy;
+        const label = brgy === 'All Barangays' ? brgy : `Brgy. ${brgy}`;
+        return `
+          <button type="button" class="brgy-pill ${isActive ? 'active' : ''}" data-barangay="${escapeHTML(brgy)}">
+            ${escapeHTML(label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSpotlight() {
+      const grid = document.getElementById('spotlightGrid');
+      const all = getAllSpots();
+      const featured = all.filter(s => s.featured).slice(0, 3);
+
+      grid.innerHTML = featured.map(spot => {
+        const open = isSpotOpenNow(spot);
+        return `
+          <article class="spotlight-card" data-spot-id="${escapeHTML(spot.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHTML(spot.name)}">
+            <div>
+              <div class="spotlight-top">
+                <span class="spotlight-tag">Brgy. ${escapeHTML(spot.barangay)}</span>
+                <span class="status-pill ${open ? 'open' : 'closed'}">
+                  <span class="status-dot"></span>${open ? 'Open Now' : 'Closed'}
+                </span>
+              </div>
+              <h4 class="spotlight-title">${escapeHTML(spot.name)}</h4>
+              <div class="spotlight-landmark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>${escapeHTML(spot.landmark)}</span>
+              </div>
+            </div>
+            <div class="spotlight-footer">
+              <span>${escapeHTML(spot.category)}</span>
+              <span>View Details →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDirectory() {
+      const grid = document.getElementById('cardsGrid');
+      const results = getFilteredSpots();
+      const heading = document.getElementById('directoryHeading');
+      const countLabel = document.getElementById('resultsCountLabel');
+
+      // Update Heading
+      const parts = [];
+      if (state.savedOnly) parts.push('Saved');
+      if (state.selectedCategory !== 'All Spots') parts.push(state.selectedCategory);
+      else parts.push('Local Spots');
+      if (state.selectedBarangay !== 'All Barangays') parts.push(`in Brgy. ${state.selectedBarangay}`);
+      heading.textContent = parts.join(' ');
+      countLabel.textContent = `Showing ${results.length} ${results.length === 1 ? 'spot' : 'spots'}`;
+
+      if (results.length === 0) {
+        const activeReasons = [];
+        if (state.searchQuery.trim()) activeReasons.push(`search "${escapeHTML(state.searchQuery.trim())}"`);
+        if (state.selectedCategory !== 'All Spots') activeReasons.push(`category "${escapeHTML(state.selectedCategory)}"`);
+        if (state.selectedBarangay !== 'All Barangays') activeReasons.push(`Brgy. ${escapeHTML(state.selectedBarangay)}`);
+        if (state.openNowOnly) activeReasons.push('Open Now filter');
+        if (state.savedOnly) activeReasons.push('Saved Bookmarks filter');
+
+        grid.style.display = 'block';
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h4 class="empty-title">No matching spots found</h4>
+            <p class="empty-desc">
+              No spots matched your active filters (${activeReasons.join(', ') || 'current selection'}). Try clearing your search or resetting all filters.
+            </p>
+            <button type="button" class="btn-primary" id="emptyResetBtn" style="margin-top:6px;">
+              Reset All Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.style.display = 'grid';
+      const now = new Date();
+
+      grid.innerHTML = results.map((spot, index) => {
+        const open = isSpotOpenNow(spot, now);
+        const isSaved = state.bookmarks.includes(spot.id);
+        const delayMs = Math.min(index * 40, 480);
+
+        return `
+          <article class="spot-card" data-spot-id="${escapeHTML(spot.id)}" style="animation-delay: ${delayMs}ms;">
+            <div class="card-strip">
+              <div class="card-strip-left">
+                <div class="card-art-box">
+                  ${getCategorySVG(spot.category, 18)}
+                </div>
+                <div style="min-width:0;">
+                  <div class="card-cat-label">${escapeHTML(spot.category)}</div>
+                  <div class="card-brgy-label">Brgy. ${escapeHTML(spot.barangay)}</div>
+                </div>
+              </div>
+              <span class="status-pill ${open ? 'open' : 'closed'}">
+                <span class="status-dot"></span>${open ? 'Open Now' : 'Closed'}
+              </span>
+            </div>
+
+            <div class="card-body">
+              <div>
+                <h4 class="card-title">${escapeHTML(spot.name)}</h4>
+                ${spot.unverified ? '<span class="unverified-tag">Local Entry (Unverified)</span>' : ''}
+              </div>
+              <p class="card-desc">${escapeHTML(spot.description)}</p>
+              <div class="card-landmark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>${escapeHTML(spot.landmark)}</span>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="price-hours">
+                <span class="price-badge">${escapeHTML(spot.price)}</span>
+                <span>${escapeHTML(spot.hoursText.split('•')[1]?.trim() || spot.hoursText)}</span>
+              </div>
+              <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" data-bookmark-id="${escapeHTML(spot.id)}" aria-label="${isSaved ? 'Remove bookmark' : 'Save bookmark'}">
+                <svg class="bookmark-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span class="bm-label">${isSaved ? 'Saved' : 'Save'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStatsAndCounts() {
+      const all = getAllSpots();
+      const now = new Date();
+      const openCount = all.filter(s => isSpotOpenNow(s, now)).length;
+      const uniqueBrgys = new Set(all.map(s => s.barangay)).size;
+      const savedCount = state.bookmarks.filter(id => all.some(s => s.id === id)).length;
+
+      animateNumber(document.getElementById('statTotal'), all.length);
+      animateNumber(document.getElementById('statBrgys'), uniqueBrgys);
+      animateNumber(document.getElementById('statOpen'), openCount);
+      animateNumber(document.getElementById('statSaved'), savedCount);
+
+      const savedBadge = document.getElementById('savedBadgeCount');
+      if (savedBadge) savedBadge.textContent = savedCount;
+    }
+
+    function renderThemesGrid() {
+      const grid = document.getElementById('themesGrid');
+      grid.innerHTML = THEMES.map(theme => {
+        const isActive = state.theme === theme.id;
+        return `
+          <button type="button" class="theme-card ${isActive ? 'active' : ''}" data-theme-choice="${theme.id}">
+            <div class="theme-card-info">
+              <span class="theme-card-name">${escapeHTML(theme.name)}</span>
+              <span class="theme-card-mode">${escapeHTML(theme.mode)}</span>
+            </div>
+            <div class="swatch-cluster">
+              ${theme.swatches.map(hex => `<span class="swatch-dot" style="background-color:${hex};"></span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       9. MODALS: SPOT DETAIL, SUBMIT GUARDRAILS & SETTINGS
+       ========================================================================== */
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function openSpotDetailModal(spotId) {
+      const spot = getAllSpots().find(s => s.id === spotId);
+      if (!spot) return;
+
+      const open = isSpotOpenNow(spot);
+      const isSaved = state.bookmarks.includes(spot.id);
+
+      document.getElementById('detailModalTitle').textContent = spot.name;
+      document.getElementById('detailBadges').innerHTML = `
+        <span class="spotlight-tag">${escapeHTML(spot.category)}</span>
+        <span class="price-badge">Brgy. ${escapeHTML(spot.barangay)}</span>
+        <span class="status-pill ${open ? 'open' : 'closed'}">
+          <span class="status-dot"></span>${open ? 'Open Now' : 'Closed'}
+        </span>
+        ${spot.unverified ? '<span class="unverified-tag">Local Entry (Unverified)</span>' : ''}
+      `;
+
+      document.getElementById('detailModalBody').innerHTML = `
+        <p style="font-size:0.92rem; line-height:1.6;">${escapeHTML(spot.description)}</p>
+
+        <div class="detail-info-grid">
+          <div class="detail-cell">
+            <div class="detail-cell-label">Landmark &amp; Directions</div>
+            <div class="detail-cell-val">${escapeHTML(spot.landmark)}</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Operating Hours</div>
+            <div class="detail-cell-val" style="font-family:var(--font-mono); font-size:0.8rem;">${escapeHTML(spot.hoursText)}</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Price Tier</div>
+            <div class="detail-cell-val">${escapeHTML(spot.price)}</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Accepted Payments</div>
+            <div class="payment-pills" style="margin-top:4px;">
+              ${(spot.payments || ['Cash']).map(p => `<span class="pay-pill">${escapeHTML(p)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-secondary" id="copyDirectionsBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Directions / Landmark
+          </button>
+
+          <button type="button" class="bookmark-btn ${isSaved ? 'saved' : ''}" id="modalBookmarkBtn" style="padding:9px 16px; font-size:0.84rem;">
+            <svg class="bookmark-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span class="bm-label">${isSaved ? 'Saved' : 'Save Spot'}</span>
+          </button>
+        </div>
+      `;
+
+      // Copy Directions button handler (uses textarea + execCommand fallback for iFrame compatibility)
+      document.getElementById('copyDirectionsBtn').addEventListener('click', () => {
+        const copyText = `${spot.name} — Brgy. ${spot.barangay}, Rodriguez, Rizal (${spot.landmark})`;
+        const tempInput = document.createElement('textarea');
+        tempInput.value = copyText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Landmark & directions copied!');
+        } catch (e) {
+          showToast('Could not copy automatically');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Modal Bookmark button handler
+      const modalBmBtn = document.getElementById('modalBookmarkBtn');
+      modalBmBtn.addEventListener('click', () => {
+        toggleBookmark(spot.id, modalBmBtn);
+        // Sync card button in background grid
+        const cardBtn = document.querySelector(`.spot-card .bookmark-btn[data-bookmark-id="${spot.id}"]`);
+        if (cardBtn) {
+          const nowSaved = state.bookmarks.includes(spot.id);
+          cardBtn.classList.toggle('saved', nowSaved);
+          const lbl = cardBtn.querySelector('.bm-label');
+          if (lbl) lbl.textContent = nowSaved ? 'Saved' : 'Save';
+        }
+      });
+
+      openModal('detailModal');
+    }
+
+    function parseTimeToDecimal(timeStr) {
+      const [h, m] = timeStr.split(':').map(Number);
+      return h + (m || 0) / 60;
+    }
+
+    function formatTime12h(timeStr) {
+      const [h, m] = timeStr.split(':').map(Number);
+      const suffix = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 || 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+    }
+
+    function checkDuplicateSpot(name, barangay) {
+      const normalized = name.trim().toLowerCase();
+      if (!normalized) return null;
+      return getAllSpots().find(s =>
+        s.barangay === barangay &&
+        (s.name.toLowerCase() === normalized ||
+         s.name.toLowerCase().includes(normalized) ||
+         normalized.includes(s.name.toLowerCase()))
+      );
+    }
+
+    /* ==========================================================================
+       10. MOBILE DRAWER & FILTER RESET CONTROLS
+       ========================================================================== */
+    function openMobileDrawer() {
+      document.getElementById('discoveryRail').classList.add('open');
+      document.getElementById('drawerScrim').classList.add('open');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('discoveryRail').classList.remove('open');
+      document.getElementById('drawerScrim').classList.remove('open');
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'All Spots';
+      state.selectedBarangay = 'All Barangays';
+      state.searchQuery = '';
+      state.openNowOnly = false;
+      state.savedOnly = false;
+      state.sortBy = 'featured';
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('visible');
+      document.getElementById('openNowTrack').classList.remove('on');
+      document.getElementById('openNowToggle').setAttribute('aria-checked', 'false');
+      document.getElementById('savedOnlyBtn').classList.remove('active');
+      document.getElementById('sortSelect').value = 'featured';
+
+      renderCategories();
+      renderBarangayPills();
+      renderDirectory();
+      showToast('All filters reset');
+    }
+
+    /* ==========================================================================
+       11. EVENT WIRING & INITIALIZATION
+       ========================================================================== */
+    function updateLiveClock() {
+      const now = new Date();
+      const timeFormatted = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const dayFormatted = now.toLocaleDateString([], { weekday: 'short' });
+      document.getElementById('liveClockLabel').textContent =
+        `Rodriguez, Rizal • ${dayFormatted} ${timeFormatted} Local Time`;
+    }
+
+    function initApp() {
+      loadState();
+      applyThemeAndPattern();
+      updateLiveClock();
+      setInterval(updateLiveClock, 30000);
+
+      renderCategories();
+      renderBarangayPills();
+      renderSpotlight();
+      renderDirectory();
+      updateStatsAndCounts();
+      renderThemesGrid();
+
+      // Search input & clear
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        searchClearBtn.classList.toggle('visible', state.searchQuery.length > 0);
+        renderDirectory();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        searchInput.focus();
+        renderDirectory();
+      });
+
+      // Category filter delegation
+      document.getElementById('categoryList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.selectedCategory = btn.dataset.category;
+        renderCategories();
+        renderDirectory();
+        closeMobileDrawer();
+      });
+
+      // Barangay filter delegation
+      document.getElementById('barangayBar').addEventListener('click', (e) => {
+        const pill = e.target.closest('.brgy-pill');
+        if (!pill) return;
+        state.selectedBarangay = pill.dataset.barangay;
+        renderBarangayPills();
+        renderDirectory();
+      });
+
+      // Open Now toggle switch
+      document.getElementById('openNowToggle').addEventListener('click', () => {
+        state.openNowOnly = !state.openNowOnly;
+        document.getElementById('openNowTrack').classList.toggle('on', state.openNowOnly);
+        document.getElementById('openNowToggle').setAttribute('aria-checked', String(state.openNowOnly));
+        renderDirectory();
+      });
+
+      // Saved Bookmarks filter button
+      document.getElementById('savedOnlyBtn').addEventListener('click', (e) => {
+        state.savedOnly = !state.savedOnly;
+        e.currentTarget.classList.toggle('active', state.savedOnly);
+        renderDirectory();
+        closeMobileDrawer();
+      });
+
+      // Sort dropdown
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderDirectory();
+      });
+
+      // Spotlight card click
+      document.getElementById('spotlightGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.spotlight-card');
+        if (card) openSpotDetailModal(card.dataset.spotId);
+      });
+
+      // Directory Grid delegation (Bookmark button vs Card open vs Empty Reset)
+      document.getElementById('cardsGrid').addEventListener('click', (e) => {
+        const resetBtn = e.target.closest('#emptyResetBtn');
+        if (resetBtn) {
+          resetAllFilters();
+          return;
+        }
+
+        const bmBtn = e.target.closest('.bookmark-btn');
+        if (bmBtn) {
+          e.stopPropagation();
+          toggleBookmark(bmBtn.dataset.bookmarkId, bmBtn);
+          return;
+        }
+
+        const card = e.target.closest('.spot-card');
+        if (card) {
+          openSpotDetailModal(card.dataset.spotId);
+        }
+      });
+
+      // Mobile drawer controls
+      document.getElementById('mobileMenuBtn').addEventListener('click', openMobileDrawer);
+      document.getElementById('drawerCloseBtn').addEventListener('click', closeMobileDrawer);
+      document.getElementById('drawerScrim').addEventListener('click', closeMobileDrawer);
+
+      // Modal open triggers
+      document.getElementById('openSubmitModalBtn').addEventListener('click', () => {
+        closeMobileDrawer();
+        document.getElementById('dupWarningBox').classList.remove('visible');
+        openModal('submitModal');
+      });
+
+      document.getElementById('openSettingsModalBtn').addEventListener('click', () => {
+        closeMobileDrawer();
+        renderThemesGrid();
+        openModal('settingsModal');
+      });
+
+      document.getElementById('mobileSettingsBtn').addEventListener('click', () => {
+        renderThemesGrid();
+        openModal('settingsModal');
+      });
+
+      // Generic modal close triggers
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          closeMobileDrawer();
+        }
+      });
+
+      // Submit Spot Form: schedule preset toggle & duplicate guardrails
+      const presetSelect = document.getElementById('spotSchedulePreset');
+      const timeRangeGroup = document.getElementById('timeRangeGroup');
+      presetSelect.addEventListener('change', () => {
+        timeRangeGroup.style.opacity = presetSelect.value === '247' ? '0.45' : '1';
+      });
+
+      const nameInput = document.getElementById('spotNameInput');
+      const brgyInput = document.getElementById('spotBarangayInput');
+      const dupWarningBox = document.getElementById('dupWarningBox');
+
+      function updateDupWarning() {
+        const match = checkDuplicateSpot(nameInput.value, brgyInput.value);
+        if (match) {
+          dupWarningBox.textContent = `Heads up: "${match.name}" already exists in Brgy. ${match.barangay}. Please verify this isn't a duplicate before saving.`;
+          dupWarningBox.classList.add('visible');
+        } else {
+          dupWarningBox.classList.remove('visible');
+        }
+      }
+
+      nameInput.addEventListener('input', updateDupWarning);
+      brgyInput.addEventListener('change', updateDupWarning);
+
+      document.getElementById('submitSpotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const category = document.getElementById('spotCategoryInput').value;
+        const barangay = brgyInput.value;
+        const price = document.getElementById('spotPriceInput').value;
+        const landmark = document.getElementById('spotLandmarkInput').value.trim();
+        const description = document.getElementById('spotDescInput').value.trim();
+        const preset = presetSelect.value;
+
+        if (!name || !landmark || !description) {
+          showToast('Please fill in Spot Name, Landmark, and Description.');
+          return;
+        }
+
+        // Prevent exact duplicate in same barangay
+        const exactMatch = getAllSpots().find(s =>
+          s.barangay === barangay && s.name.toLowerCase() === name.toLowerCase()
+        );
+        if (exactMatch) {
+          showToast(`"${exactMatch.name}" is already listed in Brgy. ${barangay}.`);
+          return;
+        }
+
+        const payments = Array.from(document.querySelectorAll('input[name="payment"]:checked')).map(cb => cb.value);
+        if (payments.length === 0) payments.push('Cash');
+
+        let schedule = { days: [0,1,2,3,4,5,6], open: 8, close: 20 };
+        let hoursText = 'Daily • 8:00 AM – 8:00 PM';
+
+        if (preset === '247') {
+          schedule = { always247: true };
+          hoursText = 'Daily • Open 24 Hours';
+        } else {
+          const openStr = document.getElementById('spotOpenTime').value || '08:00';
+          const closeStr = document.getElementById('spotCloseTime').value || '20:00';
+          let openDec = parseTimeToDecimal(openStr);
+          let closeDec = parseTimeToDecimal(closeStr);
+          if (closeDec <= openDec) closeDec += 24;
+
+          const dayMap = {
+            daily: { days: [0,1,2,3,4,5,6], label: 'Daily' },
+            weekdays: { days: [1,2,3,4,5], label: 'Mon–Fri' },
+            weekends: { days: [0,6], label: 'Sat–Sun' }
+          };
+          const chosen = dayMap[preset] || dayMap.daily;
+          schedule = { days: chosen.days, open: openDec, close: closeDec };
+          hoursText = `${chosen.label} • ${formatTime12h(openStr)} – ${formatTime12h(closeStr)}`;
+        }
+
+        const newSpot = {
+          id: 'custom-' + Date.now(),
+          name,
+          category,
+          barangay,
+          landmark,
+          hoursText,
+          schedule,
+          price,
+          payments,
+          description,
+          tags: [barangay.toLowerCase(), category.toLowerCase()],
+          unverified: true
+        };
+
+        state.customSpots.unshift(newSpot);
+        saveState();
+
+        e.target.reset();
+        dupWarningBox.classList.remove('visible');
+        closeModal('submitModal');
+
+        renderCategories();
+        renderDirectory();
+        updateStatsAndCounts();
+        showToast(`Added "${name}" to Montalban Pulse!`);
+      });
+
+      // Settings: Theme Switching
+      document.getElementById('themesGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.theme-card');
+        if (!card) return;
+        state.theme = card.dataset.themeChoice;
+        applyThemeAndPattern();
+        saveState();
+        renderThemesGrid();
+      });
+
+      // Settings: Pattern Toggle
+      document.getElementById('patternToggleBtn').addEventListener('click', () => {
+        state.pattern = !state.pattern;
+        applyThemeAndPattern();
+        saveState();
+      });
+
+      // Settings: Export JSON Backup
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = {
+          app: 'Montalban Pulse',
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          pattern: state.pattern,
+          bookmarks: state.bookmarks,
+          customSpots: state.customSpots
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `montalban-pulse-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('JSON backup downloaded!');
+      });
+
+      // Settings: Import JSON Backup
+      const importFileInput = document.getElementById('importFileInput');
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid format');
+            if (Array.isArray(parsed.bookmarks)) state.bookmarks = parsed.bookmarks;
+            if (Array.isArray(parsed.customSpots)) {
+              state.customSpots = parsed.customSpots.map(({ tip, ...rest }) => rest);
+            }
+            if (parsed.theme && THEMES.some(t => t.id === parsed.theme)) state.theme = parsed.theme;
+            if (typeof parsed.pattern === 'boolean') state.pattern = parsed.pattern;
+
+            saveState();
+            applyThemeAndPattern();
+            renderThemesGrid();
+            renderCategories();
+            renderSpotlight();
+            renderDirectory();
+            updateStatsAndCounts();
+            showToast('Backup restored successfully!');
+          } catch (err) {
+            showToast('Invalid JSON backup file.');
+          }
+          importFileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Settings: Reset Local Data with inline confirmation
+      const resetConfirmBar = document.getElementById('resetConfirmBar');
+      document.getElementById('resetDataBtn').addEventListener('click', () => {
+        resetConfirmBar.style.display = 'flex';
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetConfirmBar.style.display = 'none';
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state.bookmarks = [];
+        state.customSpots = [];
+        saveState();
+        resetConfirmBar.style.display = 'none';
+        renderCategories();
+        renderSpotlight();
+        renderDirectory();
+        updateStatsAndCounts();
+        showToast('Local bookmarks & custom spots cleared');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
